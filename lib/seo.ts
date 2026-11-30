@@ -81,6 +81,22 @@ export function languagesFrom(showInLanguages: unknown): Lang[] | undefined {
 }
 
 /**
+ * Which sites a regular `page` story is meant for.
+ *
+ * Reads the page's `show_in_languages` field. An empty or missing field means
+ * "every site", so existing pages keep working unchanged. (Blog posts use the
+ * same field name with their own rules; this helper is only for `page` stories.)
+ */
+export function pageLanguages(content: any): Lang[] {
+  return languagesFrom(content?.show_in_languages) ?? ALL_LANGS;
+}
+
+/** True when a `page` story should be shown on the site being built. */
+export function isPageVisibleHere(content: any): boolean {
+  return pageLanguages(content).includes(currentLang());
+}
+
+/**
  * Builds Next.js `alternates` metadata for a Storyblok path such as
  * "/linsoperationer/gra-starr" or "/" for the home page.
  */
