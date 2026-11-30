@@ -1,5 +1,4 @@
 import { buildAlternates, isPageVisibleHere, pageLanguages } from "@/lib/seo";
-import { localHref } from "@/lib/routes";
 import { Metadata } from "next";
 import {
   GetGenerlSettings,
@@ -62,10 +61,11 @@ const Page = async ({ params }: { params: { slug: string } }) => {
   }
 
   // A page marked for other sites only (e.g. a Swedish campaign) is sent to
-  // this site's offers page instead of showing foreign-language content.
-  // The home and offers pages are never hidden (no redirect loops).
-  if (slugName !== "home" && slugName !== "erbjudande" && !isPageVisibleHere(story.data.data.story.content)) {
-    permanentRedirect(localHref("/erbjudande"));
+  // the home page instead of showing foreign-language content.
+  // Sent to the home page, which always exists; the offers page is
+  // unpublished at the moment and would give a 404. Home is never hidden.
+  if (slugName !== "home" && !isPageVisibleHere(story.data.data.story.content)) {
+    permanentRedirect("/");
   }
 
   return (
