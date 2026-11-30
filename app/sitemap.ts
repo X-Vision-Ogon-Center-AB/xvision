@@ -1,12 +1,27 @@
 import type { MetadataRoute } from "next";
 import { RULES } from "../lib/routes";
+import { languagesFrom } from "../lib/seo";
 
 const NON_PAGES = new Set(["generalsettings"]);
 
 type StoryblokStory = {
   full_slug?: string;
   is_folder?: boolean;
+  content?: { component?: string; show_in_languages?: unknown };
 };
+
+/**
+ * A regular page whose "show in languages" field is filled in and does not
+ * include this site is not part of this site, so it is left out of its sitemap.
+ * An empty field means every site.
+ */
+function isHiddenOnSite(story: StoryblokStory, language: string | undefined) {
+  if (story.content?.component !== "page") return false;
+  const langs = languagesFrom(story.content?.show_in_languages);
+  if (!langs) return false;
+  const site = language === "da" || language === "dk" ? "da" : language === "en" ? "en" : "sv";
+  return !langs.includes(site);
+}
 
 type StoryblokResponse = {
   stories?: StoryblokStory[];
@@ -97,6 +112,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return stories
     // Settings stories are not pages.
     .filter((story) => !NON_PAGES.has(story.full_slug!.replace(/^(da|en)\//, "")))
+    // Pages marked for other sites only.
+    .filter((story) => !isHiddenOnSite(story, language))
     .map((story) => {
       const fullSlug = story.full_slug!;
       const internalSlug =
