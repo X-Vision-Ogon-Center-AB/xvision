@@ -1,3 +1,4 @@
+import { storyblokFetch } from "@/lib/storyblok-fetch";
 import "./globals.scss";
 import Footer from "./components/Footer";
 import Header from "./components/Header";
@@ -27,19 +28,19 @@ export const generateMetadata = async ({
 };
 
 
-const cachedFetch = (input: any, init?: any): Promise<Response> => {
-  return fetch(input, {
-    ...init,
-    cache: "no-cache",
-  });
-};
 
+
+// Pages are cached and rebuilt in the background at most once a minute
+// (see lib/storyblok-fetch.ts).
+export const revalidate = 60;
 
 storyblokInit({
   accessToken: process.env.STORYBLOK_TOKEN,
   use: [apiPlugin],
   apiOptions: {
-    fetch: cachedFetch,
+    fetch: storyblokFetch,
+    // Storyblok's CDN allows far more than the library's default of 5/s.
+    rateLimit: 25,
   },
 });
 

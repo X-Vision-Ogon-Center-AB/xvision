@@ -1,6 +1,7 @@
 import { STORYBLOK_VERSION } from "@/lib/storyblok-version";
 import { getStoryblokApi } from "@storyblok/react";
-import { redirect } from "next/navigation";
+import { contentVersion, PAGE_REVALIDATE_SECONDS } from "@/lib/storyblok-fetch";
+import { notFound, redirect } from "next/navigation";
 
 export async function GetOgonOperationer() {
   let sbParams = {
@@ -20,6 +21,8 @@ export async function GetOgonOperationer() {
 
     return data.data;
   } catch (error: any) {
+    // A page that does not exist in Storyblok should give a 404, not a 500.
+    if (error?.status === 404 || error?.response?.status === 404) notFound();
     if (error.response && error.response.status === 500) {
       redirect("/500");
     } else {
@@ -46,6 +49,8 @@ export async function GetLinsOperationer() {
 
     return data.data;
   } catch (error: any) {
+    // A page that does not exist in Storyblok should give a 404, not a 500.
+    if (error?.status === 404 || error?.response?.status === 404) notFound();
     if (error.response && error.response.status === 500) {
       redirect("/500");
     } else {
@@ -72,6 +77,8 @@ export const GetAllLinsOperations = async () => {
 
     return data.data;
   } catch (error: any) {
+    // A page that does not exist in Storyblok should give a 404, not a 500.
+    if (error?.status === 404 || error?.response?.status === 404) notFound();
     if (error.response && error.response.status === 500) {
       redirect("/500");
     } else {
@@ -86,7 +93,6 @@ export const getAllPosts = async () => {
     starts_with: "blog",
     token: process.env.STORYBLOK_TOKEN,
     language: process.env.STORYBLOCK_LANG,
-    cv: Date.now(),
   };
 
   const client = getStoryblokApi();
@@ -105,7 +111,7 @@ export const GetGenerlSettings = async () => {
   const searchParams = new URLSearchParams({
     token,
     version: "published",
-    cv: Date.now().toString(),
+    cv: contentVersion(),
   });
 
   if (language) {
@@ -114,12 +120,7 @@ export const GetGenerlSettings = async () => {
 
   const response = await fetch(
     `https://api.storyblok.com/v2/cdn/stories/generalsettings?${searchParams.toString()}`,
-    {
-      cache: "no-store",
-      next: {
-        revalidate: 0,
-      },
-    }
+    { next: { revalidate: PAGE_REVALIDATE_SECONDS } }
   );
 
   if (!response.ok) {
@@ -162,6 +163,8 @@ export const GetOgonLaser = async () => {
 
     return data.data;
   } catch (error: any) {
+    // A page that does not exist in Storyblok should give a 404, not a 500.
+    if (error?.status === 404 || error?.response?.status === 404) notFound();
     if (error.response && error.response.status === 500) {
       redirect("/500");
     } else {
@@ -188,6 +191,8 @@ export const GetLinsOperation = async () => {
 
     return data.data;
   } catch (error: any) {
+    // A page that does not exist in Storyblok should give a 404, not a 500.
+    if (error?.status === 404 || error?.response?.status === 404) notFound();
     if (error.response && error.response.status === 500) {
       redirect("/500");
     } else {
@@ -201,7 +206,6 @@ export const GetBlog = async (slug: string) => {
     version: STORYBLOK_VERSION,
     token: process.env.STORYBLOK_TOKEN,
     language: process.env.STORYBLOCK_LANG,
-    cv: Date.now(),
   };
 
   const client = getStoryblokApi();
@@ -214,6 +218,8 @@ export const GetBlog = async (slug: string) => {
 
     return data.data;
   } catch (error: any) {
+    // A page that does not exist in Storyblok should give a 404, not a 500.
+    if (error?.status === 404 || error?.response?.status === 404) notFound();
     if (error.response && error.response.status === 500) {
       redirect("/500");
     } else {
@@ -242,6 +248,8 @@ export const GetBehandlingarSlug = async (slug: string) => {
 
     return data.data;
   } catch (error: any) {
+    // A page that does not exist in Storyblok should give a 404, not a 500.
+    if (error?.status === 404 || error?.response?.status === 404) notFound();
     if (error.response && error.response.status === 500) {
       redirect("/500");
     } else {
@@ -270,6 +278,8 @@ export const GetLinsBehandlingarSlug = async (slug: string) => {
 
     return data.data;
   } catch (error: any) {
+    // A page that does not exist in Storyblok should give a 404, not a 500.
+    if (error?.status === 404 || error?.response?.status === 404) notFound();
     if (error.response && error.response.status === 500) {
       redirect("/500");
     } else {

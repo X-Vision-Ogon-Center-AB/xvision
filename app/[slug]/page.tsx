@@ -10,8 +10,7 @@ import StoryblokStory from "@storyblok/react/story";
 import { getData } from "@/lib/get-data";
 import { Popup } from "../components/popup";
 
-export const dynamic = "force-dynamic";
-export const revalidate = 0;
+export const revalidate = 60;
 
 export const generateMetadata = async ({
   params,

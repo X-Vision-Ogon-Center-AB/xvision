@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { IoMdCheckmark } from "react-icons/io";
 import { render } from "@/lib/rich-text";
+import { localHref } from "@/lib/routes";
 
 const PrisBlock = ({ props, lang }: any) => {
   return (
@@ -80,7 +81,7 @@ const PrisBlock = ({ props, lang }: any) => {
                   <>
                     <Link
                       key={index}
-                      href={`/delbetalning`}
+                      href={localHref("/delbetalning")}
                       className="underline underline-offset-2"
                     >
                       {lang === "da"
@@ -99,7 +100,7 @@ const PrisBlock = ({ props, lang }: any) => {
                       </span>
 
                       <Link
-                        href={`/delbetalnin`}
+                        href={localHref("/delbetalning")}
                         className="underline mt-4 ml-[4px]"
                       >
                         {lang === "da"
@@ -126,7 +127,7 @@ const PrisBlock = ({ props, lang }: any) => {
                     </Link>
 
                     <Link
-                      href={`/delbetalning`}
+                      href={localHref("/delbetalning")}
                       className="underline underline-offset-2"
                     >
                       {lang === "da"
@@ -146,7 +147,7 @@ const PrisBlock = ({ props, lang }: any) => {
                       </span>
 
                       <Link
-                        href={`/delbetalning`}
+                        href={localHref("/delbetalning")}
                         className="underline mt-4 ml-[4px]"
                       >
                         {lang === "da"
