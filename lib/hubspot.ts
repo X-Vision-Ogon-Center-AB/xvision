@@ -47,12 +47,13 @@ function clean(v?: string, max = 255): string | undefined {
   return s || undefined;
 }
 
-export async function sendLeadToHubSpot(lead: WebsiteLead): Promise<void> {
+/** Returns true when HubSpot accepted the lead. Never throws. */
+export async function sendLeadToHubSpot(lead: WebsiteLead): Promise<boolean> {
   const portal = process.env.HUBSPOT_PORTAL_ID;
   const form = process.env.HUBSPOT_FORM_GUID;
   const host = process.env.HUBSPOT_FORMS_HOST || "api-eu1.hsforms.com";
   const email = clean(lead.email);
-  if (!portal || !form || !email) return;
+  if (!portal || !form || !email) return false;
 
   const a = lead.attribution || {};
   const { firstname, lastname } = splitName(lead.name);
@@ -94,8 +95,11 @@ export async function sendLeadToHubSpot(lead: WebsiteLead): Promise<void> {
     if (!res.ok) {
       // Log status and HubSpot's error text only; never log the lead itself.
       console.error("HubSpot form submit failed", res.status, (await res.text()).slice(0, 500));
+      return false;
     }
+    return true;
   } catch (err) {
-    console.error("HubSpot form submit error", err);
+    console.error("HubSpot form submit error", (err as Error)?.message);
+    return false;
   }
 }

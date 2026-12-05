@@ -1,4 +1,5 @@
 "use client";
+import { Honeypot, honeypotValue } from "@/components/honeypot";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -32,7 +33,7 @@ export default function ContactForm({ global, lang }: any) {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ ...formData, attribution: getAttribution() }),
+        body: JSON.stringify({ ...formData, attribution: getAttribution(), website: honeypotValue(e.currentTarget) }),
       });
 
       if (response.ok) {
@@ -61,7 +62,8 @@ export default function ContactForm({ global, lang }: any) {
             {data.form_text}
           </p>
           {!status ? (
-            <form className="space-y-4 form" onSubmit={handleButtonClick}>
+            <form className="space-y-4 form relative" onSubmit={handleButtonClick}>
+              <Honeypot />
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 ">
                 <div>
                   <label htmlFor="name" className="block text-gray-700">
