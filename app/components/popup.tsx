@@ -1,4 +1,5 @@
 "use client";
+import { Honeypot, honeypotValue } from "@/components/honeypot";
 
 import { altFor } from "@/lib/image-alt";
 import React, { useState, useEffect } from "react";
@@ -201,7 +202,7 @@ export const Popup: React.FC<NewsletterPopupProps> = ({ onSubscribe, props }) =>
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ ...formData, website: honeypotValue(e.currentTarget) }),
       });
 
       if (response.ok) {
@@ -234,7 +235,8 @@ export const Popup: React.FC<NewsletterPopupProps> = ({ onSubscribe, props }) =>
         {status === "error" && (
           <div className="text-red-600">{props?.popup_error_text || "Något gick fel, försök igen."}</div>
         )}
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-4 relative">
+          <Honeypot />
           <input
             name="email"
             type="email"

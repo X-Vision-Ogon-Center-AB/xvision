@@ -1,4 +1,5 @@
 "use client";
+import { Honeypot, honeypotValue } from "@/components/honeypot";
 
 import { useState } from "react";
 import scss from "./forundersokning.module.scss";
@@ -215,6 +216,7 @@ const Form = ({ lang }: any) => {
       questions: formattedQuestions,
       initialQuestion: formattedInitialQuestion,
       attribution: getAttribution(),
+      website: honeypotValue(e.currentTarget),
     };
 
     try {
@@ -249,6 +251,7 @@ const Form = ({ lang }: any) => {
           onSubmit={handleSubmit}
           className={`grid grid-cols-1 md:grid-cols-2 gap-14 ${scss.form}`}
         >
+          <Honeypot />
           <div className="space-y-4 flex flex-col">
             <h2 className="text-xl font-semibold">
               {translate("Svara gärna på nedan frågor.", lang)}
