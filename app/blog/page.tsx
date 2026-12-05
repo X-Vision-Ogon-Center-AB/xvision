@@ -4,8 +4,7 @@ import { getAllPosts } from "../lib/apireq";
 
 // Always fetch the published Storyblok version so new posts and
 // translations show up immediately after publishing.
-export const dynamic = "force-dynamic";
-export const revalidate = 0;
+export const revalidate = 60;
 
 const rawLang = `${process.env.STORYBLOCK_LANG || "sv"}`;
 

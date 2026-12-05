@@ -1,5 +1,8 @@
 import Link from "next/link";
 import { render } from "@/lib/rich-text";
+import { localHref, siteLang } from "@/lib/routes";
+
+const READ_MORE = { sv: "Läs mer", da: "Læs mere", en: "Read more" } as const;
 
 interface InfoBox {
   title?: string;
@@ -25,7 +28,7 @@ const InfoBox = ({ title, content, link, slug_name }: InfoBox) => {
             {render(content, {
               markResolvers: {
                 link: (children, props) => (
-                  <a href={props.href} className="underline font-bold">
+                  <a href={localHref(props.href)} className="underline font-bold">
                     {children}
                   </a>
                 ),
@@ -33,9 +36,12 @@ const InfoBox = ({ title, content, link, slug_name }: InfoBox) => {
             })}
           </span>
 
-          {link && (
-            <Link href="" className="underline underline-offset-8">
-              Läs mer
+          {(link?.cached_url || link?.url) && (
+            <Link
+              href={localHref(link.cached_url || link.url)}
+              className="underline underline-offset-8"
+            >
+              {READ_MORE[siteLang()]}
             </Link>
           )}
         </div>
