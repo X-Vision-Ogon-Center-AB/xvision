@@ -1,5 +1,5 @@
 import { STORYBLOK_VERSION } from "@/lib/storyblok-version";
-import { getStoryblokApi } from "@storyblok/react";
+import { storyblokApi } from "@/lib/storyblok";
 
 export async function getData(slug: string) {
   const sbParams = {
@@ -7,7 +7,7 @@ export async function getData(slug: string) {
     language: `${process.env.STORYBLOCK_LANG}`,
   };
 
-  const client = getStoryblokApi();
+  const client = storyblokApi();
   try {
     const data = await client.get(`cdn/stories/${slug}`, sbParams);
     return { data };

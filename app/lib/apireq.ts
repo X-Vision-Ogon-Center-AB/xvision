@@ -1,5 +1,5 @@
 import { STORYBLOK_VERSION } from "@/lib/storyblok-version";
-import { getStoryblokApi } from "@storyblok/react";
+import { storyblokApi } from "@/lib/storyblok";
 import { notFound, redirect } from "next/navigation";
 import { REVALIDATE_SECONDS } from "@/lib/cache";
 
@@ -11,7 +11,7 @@ export async function GetOgonOperationer() {
     language: process.env.STORYBLOCK_LANG,
   };
 
-  const client = getStoryblokApi();
+  const client = storyblokApi();
   try {
     const data = await client.get(`cdn/stories/`, sbParams);
 
@@ -40,7 +40,7 @@ export async function GetLinsOperationer() {
     language: process.env.STORYBLOCK_LANG,
   };
 
-  const client = getStoryblokApi();
+  const client = storyblokApi();
   try {
     const data = await client.get(`cdn/stories/`, sbParams);
 
@@ -69,7 +69,7 @@ export const GetAllLinsOperations = async () => {
     language: process.env.STORYBLOCK_LANG,
   };
 
-  const client = getStoryblokApi();
+  const client = storyblokApi();
   try {
     const data = await client.get(`cdn/stories/`, sbParams);
 
@@ -98,7 +98,7 @@ export const getAllPosts = async () => {
     language: process.env.STORYBLOCK_LANG,
   };
 
-  const client = getStoryblokApi();
+  const client = storyblokApi();
   const data = await client.get(`cdn/stories/`, sbParams);
   return data.data;
 };
@@ -144,7 +144,7 @@ export const GetOgonLaser = async () => {
     language: process.env.STORYBLOCK_LANG,
   };
 
-  const client = getStoryblokApi();
+  const client = storyblokApi();
   try {
     const data = await client.get(`cdn/stories/ogonlaser/`, sbParams);
 
@@ -172,7 +172,7 @@ export const GetLinsOperation = async () => {
     language: process.env.STORYBLOCK_LANG,
   };
 
-  const client = getStoryblokApi();
+  const client = storyblokApi();
 
   try {
     const data = await client.get(`cdn/stories/linsoperation`, sbParams);
@@ -201,7 +201,7 @@ export const GetBlog = async (slug: string) => {
     language: process.env.STORYBLOCK_LANG,
   };
 
-  const client = getStoryblokApi();
+  const client = storyblokApi();
   try {
     const data = await client.get(`cdn/stories/blog/${slug}`, sbParams);
 
@@ -229,7 +229,7 @@ export const GetBehandlingarSlug = async (slug: string) => {
     language: process.env.STORYBLOCK_LANG,
   };
 
-  const client = getStoryblokApi();
+  const client = storyblokApi();
   try {
     const data = await client.get(
       `cdn/stories/ogonoperationer/${slug}`,
@@ -260,7 +260,7 @@ export const GetLinsBehandlingarSlug = async (slug: string) => {
     language: process.env.STORYBLOCK_LANG,
   };
 
-  const client = getStoryblokApi();
+  const client = storyblokApi();
   try {
     const data = await client.get(
       `cdn/stories/linsoperationer/${slug}`,

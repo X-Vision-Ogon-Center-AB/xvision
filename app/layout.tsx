@@ -3,13 +3,12 @@ import Footer from "./components/Footer";
 import Header from "./components/Header";
 import Script from "next/script";
 import LeadTracking from "./components/LeadTracking";
-import { apiPlugin, storyblokInit } from "@storyblok/react";
 import { StoryblokProvider } from "@/components/StoryblokProvider";
 import { Metadata } from "next";
 import { getData } from "@/lib/get-data";
 import { currentLang } from "@/lib/seo";
 import { businessJsonLd } from "@/lib/business-jsonld";
-import { storyblokFetchCache } from "@/lib/cache";
+import { storyblokApi } from "@/lib/storyblok";
 
 export const generateMetadata = async ({
   params,
@@ -28,25 +27,8 @@ export const generateMetadata = async ({
 };
 
 
-// Storyblok requests are cached by Next.js and refreshed at most every 60 seconds
-// (see lib/cache.ts). The client's own "cv" cache-buster is removed so the same
-// page always hits the same cache entry; Storyblok returns the latest published
-// content for requests without cv.
-const cachedFetch = (input: any, init?: any): Promise<Response> => {
-  const url = new URL(typeof input === "string" ? input : input.url);
-  url.searchParams.delete("cv");
-  const { cache: _ignored, ...rest } = init || {};
-  return fetch(url.toString(), { ...rest, ...storyblokFetchCache });
-};
-
-
-storyblokInit({
-  accessToken: process.env.STORYBLOK_TOKEN,
-  use: [apiPlugin],
-  apiOptions: {
-    fetch: cachedFetch,
-  },
-});
+// Make sure the Storyblok client is set up (see lib/storyblok.ts).
+storyblokApi();
 
 export default function RootLayout({
   children,
