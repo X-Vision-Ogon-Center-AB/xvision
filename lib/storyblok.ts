@@ -46,12 +46,19 @@ export function storyblokApi() {
 
 /**
  * The Storyblok client rejects with plain objects ({ message, status, response }),
- * not Error instances. Next.js expects real errors (it crashed the build with
- * "u.includes is not a function" while logging one), so wrap them, keeping
- * status/response so callers can still detect a 404.
+ * not Error instances, and also wrap Next.js's own control-flow errors that way.
+ * Next.js then fails the build ("u.includes is not a function") instead of
+ * handling them. Unwrap those, and turn real API errors into Error objects,
+ * keeping status/response so callers can still detect a 404.
  */
 function toError(e: any, slug: string): Error {
   if (e instanceof Error) return e;
+  // Next.js signals "render this page dynamically" (draft previews), "not found"
+  // and redirects by throwing special errors from fetch(). The client wraps them
+  // in its own object; hand the original back so Next.js can handle it.
+  if (e?.message && typeof e.message === "object" && "digest" in e.message) {
+    return e.message;
+  }
   const status = e?.status ?? e?.response?.status;
   const detail = typeof e?.message === "string" ? e.message : JSON.stringify(e?.message ?? e);
   const err: any = new Error(`Storyblok ${status ?? "error"} for ${slug}: ${detail}`);
