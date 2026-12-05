@@ -12,6 +12,13 @@ import { Popup } from "../components/popup";
 
 // Served from cache, refreshed at most every 60 s (see lib/cache.ts).
 export const revalidate = 60;
+// No pages are built in advance: each one is built on its first visit and then
+// served from cache (refreshed at most every 60 s). Without this, Next.js renders
+// pages with a [slug] in the path on every single request.
+export async function generateStaticParams() {
+  return [];
+}
+
 
 
 export const generateMetadata = async ({
