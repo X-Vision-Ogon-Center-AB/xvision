@@ -2,10 +2,9 @@ import { buildAlternates } from "@/lib/seo";
 import Link from "next/link";
 import { getAllPosts } from "../lib/apireq";
 
-// Always fetch the published Storyblok version so new posts and
-// translations show up immediately after publishing.
-export const dynamic = "force-dynamic";
-export const revalidate = 0;
+// Served from cache, refreshed at most every 60 s (see lib/cache.ts).
+export const revalidate = 60;
+
 
 const rawLang = `${process.env.STORYBLOCK_LANG || "sv"}`;
 

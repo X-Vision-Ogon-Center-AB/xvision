@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { localHref } from "@/lib/routes";
 import { IoMdCheckmark } from "react-icons/io";
 import { render } from "@/lib/rich-text";
 
@@ -99,7 +100,7 @@ const PrisBlock = ({ props, lang }: any) => {
                       </span>
 
                       <Link
-                        href={`/delbetalnin`}
+                        href={localHref("delbetalning")}
                         className="underline mt-4 ml-[4px]"
                       >
                         {lang === "da"
