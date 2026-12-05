@@ -26,6 +26,7 @@ export const RULES: Record<string, LanguageRules> = {
   da: {
     // Old public path -> exact customer-provided new public path.
     redirects: {
+      "/digital-syntraning": "/digital-synstraening",
       "/ogonlaser": "/oejenlaser",
       "/ogonoperationer/SMILE": "/oejenoperationer/smile-pro",
       "/ogonoperationer/smile": "/oejenoperationer/smile-pro",
@@ -84,6 +85,7 @@ export const RULES: Record<string, LanguageRules> = {
     },
     // New public path -> existing Storyblok path. First CSV occurrence wins.
     rewrites: {
+      "/digital-synstraening": "/digital-syntraning",
       "/oejenlaser": "/ogonlaser",
       "/oejenoperationer/smile-pro": "/ogonoperationer/SMILE",
       "/oejenoperationer/fs-lasik": "/ogonoperationer/fs-lasik",
@@ -140,6 +142,9 @@ export const RULES: Record<string, LanguageRules> = {
   en: {
     // Old public path -> exact customer-provided new public path.
     redirects: {
+      "/digital-syntraning": "/digital-vision-training",
+      "/overnatning-i-hyllie": "/stay-in-hyllie",
+      "/ray-tracing-laserkorrektion": "/ray-tracing-laser-correction",
       "/ogonlaser": "/laser-eye-surgery",
       "/ogonoperationer/SMILE": "/eye-surgery/smile-pro",
       "/ogonoperationer/smile": "/eye-surgery/smile-pro",
@@ -198,6 +203,9 @@ export const RULES: Record<string, LanguageRules> = {
     },
     // New public path -> existing Storyblok path. First CSV occurrence wins.
     rewrites: {
+      "/digital-vision-training": "/digital-syntraning",
+      "/stay-in-hyllie": "/overnatning-i-hyllie",
+      "/ray-tracing-laser-correction": "/ray-tracing-laserkorrektion",
       "/laser-eye-surgery": "/ogonlaser",
       "/eye-surgery/smile-pro": "/ogonoperationer/SMILE",
       "/eye-surgery/fs-lasik": "/ogonoperationer/fs-lasik",
