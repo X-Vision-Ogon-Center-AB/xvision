@@ -10,8 +10,9 @@ import StoryblokStory from "@storyblok/react/story";
 import { getData } from "@/lib/get-data";
 import { Popup } from "../components/popup";
 
-export const dynamic = "force-dynamic";
-export const revalidate = 0;
+// Served from cache, refreshed at most every 60 s (see lib/cache.ts).
+export const revalidate = 60;
+
 
 export const generateMetadata = async ({
   params,

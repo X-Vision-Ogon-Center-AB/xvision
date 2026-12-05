@@ -1,5 +1,19 @@
 import Link from "next/link";
 import { render } from "@/lib/rich-text";
+import { localHref, siteLang } from "@/lib/routes";
+
+const READ_MORE = { sv: "Läs mer", da: "Læs mere", en: "Read more" } as const;
+
+/** First usable link from the block's buttons (a Storyblok multilink or a button with one). */
+function firstLink(link: any): { href: string; label?: string } | null {
+  const items = Array.isArray(link) ? link : link ? [link] : [];
+  for (const item of items) {
+    const target = item?.link ?? item;
+    const raw = target?.cached_url || target?.url;
+    if (raw) return { href: localHref(target.linktype === "email" ? `mailto:${raw}` : raw), label: item?.title || item?.text || item?.label };
+  }
+  return null;
+}
 
 interface InfoBox {
   title?: string;
@@ -9,6 +23,7 @@ interface InfoBox {
 }
 
 const InfoBox = ({ title, content, link, slug_name }: InfoBox) => {
+  const more = firstLink(link);
   return (
     <div className="py-20 lg:py-32 flex flex-col lg:flex-row items-center relative">
       <div className="flex flex-wrap px-5 lg:px-20">
@@ -25,7 +40,11 @@ const InfoBox = ({ title, content, link, slug_name }: InfoBox) => {
             {render(content, {
               markResolvers: {
                 link: (children, props) => (
-                  <a href={props.href} className="underline font-bold">
+                  <a
+                    href={localHref((props as any).linktype === "email" ? `mailto:${props.href}` : props.href)}
+                    target={(props as any).target || undefined}
+                    className="underline font-bold"
+                  >
                     {children}
                   </a>
                 ),
@@ -33,9 +52,9 @@ const InfoBox = ({ title, content, link, slug_name }: InfoBox) => {
             })}
           </span>
 
-          {link && (
-            <Link href="" className="underline underline-offset-8">
-              Läs mer
+          {more && (
+            <Link href={more.href} className="underline underline-offset-8">
+              {more.label || READ_MORE[siteLang()]}
             </Link>
           )}
         </div>
