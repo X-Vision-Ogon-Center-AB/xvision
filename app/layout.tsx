@@ -9,6 +9,7 @@ import { getData } from "@/lib/get-data";
 import { currentLang } from "@/lib/seo";
 import { businessJsonLd } from "@/lib/business-jsonld";
 import { storyblokApi } from "@/lib/storyblok";
+import { metricoolScript } from "@/lib/metricool";
 
 export const generateMetadata = async ({
   params,
@@ -66,6 +67,17 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             type="text/javascript"
             async
           ></script>
+          {/*
+            Metricool website statistics. type="text/plain" + data-cookieconsent
+            means Cookiebot only runs it after consent to statistics cookies.
+          */}
+          {metricoolScript() && (
+            <script
+              type="text/plain"
+              data-cookieconsent="statistics"
+              dangerouslySetInnerHTML={{ __html: metricoolScript() as string }}
+            />
+          )}
         </head>
         <body>
           <script
