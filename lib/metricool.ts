@@ -9,8 +9,8 @@ import { currentLang } from "./seo";
  */
 const METRICOOL_HASH: Record<"sv" | "da" | "en", string> = {
   sv: "c6d792ae8545e07fbc1dadb137a97f6d",
-  da: "",
-  en: "",
+  da: "48cfc9b7e23956a46c8275ae736f203b",
+  en: "f41bbd1d74c20bc4254a05242d41392a",
 };
 
 /**
