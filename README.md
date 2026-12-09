@@ -77,7 +77,7 @@ Viktiga delar:
 - `app/sitemap.ts` – generering av webbplatsens sitemap.
 - `app/not-found.tsx` – webbplatsens 404-sida.
 
-I `app/layout.tsx` kopplas bland annat Storyblok, header, footer, Google Tag Manager, Cookiebot och reCAPTCHA in.
+I `app/layout.tsx` kopplas bland annat Storyblok, header, footer, Google Tag Manager och reCAPTCHA in. Cookiebot laddas inte direkt i koden utan via Google Tag Manager.
 
 ### `components/`
 
@@ -171,7 +171,7 @@ Projektet innehåller kopplingar till:
 - **Storyblok** – innehåll och siddata.
 - **Vercel** – hosting, deployment, miljövariabler och domäner.
 - **Google Tag Manager** – statistik- och marknadsföringsskript.
-- **Cookiebot** – samtycke och cookiehantering.
+- **Cookiebot** – samtycke och cookiehantering. Laddas via Google Tag Manager (CMP-taggen i GTM), inte direkt i `app/layout.tsx`. Skriptet `CookieDeclaration` på cookiepolicysidan ligger däremot kvar i koden.
 - **Google reCAPTCHA** – skydd av vissa formulär.
 - **Resend** – e-postutskick från formulär eller serverfunktioner.
 
