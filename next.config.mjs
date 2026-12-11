@@ -19,6 +19,20 @@ const nextConfig = {
       },
     ];
   },
+  // Redirects for unpublished pages (Swedish site only).
+  async redirects() {
+    const lang = process.env.STORYBLOCK_LANG || "sv";
+
+    const redirectsByLang = {
+      sv: [
+        { source: "/foeretagserbjudande", destination: "/", permanent: true },
+        { source: "/studentbal", destination: "/", permanent: true },
+        { source: "/x-vision-porsche", destination: "/", permanent: true },
+      ],
+    };
+
+    return redirectsByLang[lang] ?? [];
+  },
   images: {
     remotePatterns: [
       {
