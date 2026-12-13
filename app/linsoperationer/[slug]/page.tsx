@@ -11,7 +11,7 @@ import Uspar from "@/app/components/Blocks/Uspar/Uspar";
 import { GetLinsBehandlingarSlug, GetGenerlSettings } from "@/app/lib/apireq";
 const lang = `${process.env.STORYBLOCK_LANG}`;
 import { Metadata } from "next";
-import { LiteYouTube } from "@/components/youtube-video";
+import { VideoFeature } from "@/components/video-feature";
 
 // Served from cache, refreshed at most every 60 s (see lib/cache.ts).
 export const revalidate = 60;
@@ -71,11 +71,11 @@ const page = async ({ params }: { params: { slug: string } }) => {
             : data.story.name
         }
       />
-      {slugData.youtube_url && (
-        <div className="container mx-auto my-14 px-4 lg:px-0 max-w-4xl">
-          <LiteYouTube url={slugData.youtube_url} title={slugData.youtube_title} />
-        </div>
-      )}
+      <VideoFeature
+        url={slugData.youtube_url}
+        title={slugData.youtube_title}
+        caption={slugData.youtube_caption}
+      />
       <Uspar props={slugData.Uspar} />
       <CTA props={slugData.CTA} />
 
