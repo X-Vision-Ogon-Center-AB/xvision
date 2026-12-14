@@ -1,4 +1,5 @@
-import { LiteYouTube, getYouTubeId } from "@/components/youtube-video";
+import { LiteYouTube } from "@/components/youtube-video";
+import { getYouTubeId } from "@/lib/youtube-id";
 import { siteLang } from "@/lib/routes";
 
 const TEXT = {
