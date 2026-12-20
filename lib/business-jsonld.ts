@@ -1,4 +1,5 @@
 import { currentLang } from "./seo";
+import { youtubeChannel } from "./youtube-channels";
 
 /**
  * Structured business details (schema.org JSON-LD) for Google.
@@ -22,7 +23,6 @@ const LOGO = "https://a.storyblok.com/f/320587/326x114/026430ffa8/xvision_logo-2
 const SAME_AS = [
   "https://www.facebook.com/xvisionogonklinik/",
   "https://www.instagram.com/xvisionkliniken/",
-  "https://www.youtube.com/@xvisionkliniken",
 ];
 
 const TEXT: Record<Lang, { org: string; desc: string; malmo: string; lund: string; hellerup: string; specialties: string[] }> = {
@@ -92,7 +92,7 @@ export function businessJsonLd(lang: Lang = currentLang()) {
         logo: LOGO,
         telephone: PHONE,
         email: EMAIL,
-        sameAs: SAME_AS,
+        sameAs: [...SAME_AS, youtubeChannel(lang)],
         inLanguage: lang,
         areaServed: [{ "@type": "Country", name: "SE" }, { "@type": "Country", name: "DK" }],
         location: order.map((k) => ({ "@id": `${site}/#clinic-${k}` })),
