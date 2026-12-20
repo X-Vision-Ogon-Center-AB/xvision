@@ -2,6 +2,7 @@
 
 import { altFor } from "@/lib/image-alt";
 import { localHref } from "@/lib/routes";
+import { youtubeChannel } from "@/lib/youtube-channels";
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -100,7 +101,7 @@ export default function FooterSection({ props, lang }: any) {
               <FaInstagram size={25} />
             </Link>
             <Link
-              href={YT?.url || "https://www.youtube.com/@xvisionkliniken"}
+              href={YT?.url || youtubeChannel(lang)}
               aria-label="YouTube"
               target="_blank"
               rel="noopener"
