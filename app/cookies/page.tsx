@@ -8,7 +8,7 @@ const Cookies = () => {
   return (
     <div>
       <div className="h-[220px] w-full relative top-0"></div>
-      <CookieConsent />;
+      <CookieConsent />
     </div>
   );
 };
